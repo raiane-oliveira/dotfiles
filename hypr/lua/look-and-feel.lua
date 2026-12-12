@@ -11,7 +11,7 @@ hl.config({
 
 		col = {
 			-- active_border = "rgba(cbe3b3ee)",
-			active_border = "#e0b878",
+			active_border = "#e6f2faaa",
 			-- active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
 			inactive_border = "rgba(595959aa)",
 		},

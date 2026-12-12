@@ -30,6 +30,18 @@ local future_themes = {
       transparent = transparency,
     },
   },
+  {
+    "metalelf0/black-metal-theme-neovim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("black-metal").setup({
+        -- optional configuration here
+        transparent = transparency,
+      })
+      -- require("black-metal").load()
+    end,
+  },
 }
 
 return {
@@ -62,18 +74,6 @@ return {
         comment = {},
       },
     },
-  },
-  {
-    "metalelf0/black-metal-theme-neovim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("black-metal").setup({
-        -- optional configuration here
-        transparent = transparency,
-      })
-      -- require("black-metal").load()
-    end,
   },
   {
     "ramojus/mellifluous.nvim",
@@ -115,11 +115,13 @@ return {
     "savq/melange-nvim",
     lazy = false,
   },
+  { "rose-pine/neovim", name = "rose-pine" },
   {
     "LazyVim/LazyVim",
     opts = {
       -- colorscheme = "evergarden",
-      colorscheme = "melange",
+      -- colorscheme = "melange",
+      colorscheme = "rose-pine",
     },
   },
 }

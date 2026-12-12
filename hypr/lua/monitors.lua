@@ -7,6 +7,7 @@ hl.monitor({
 	output = "HDMI-A-1",
 	mode = "preferred",
 	position = "0x0",
+	-- mirror = "eDP-1",
 	scale = "1",
 })
 

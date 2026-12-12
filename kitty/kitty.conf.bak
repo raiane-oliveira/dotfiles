@@ -1,18 +1,20 @@
 # BEGIN_KITTY_THEME
-include ./themes/mellow.conf
+# include ./themes/evergarden-winter-green.conf
+include ./themes/sandstone-citadel.conf
 # END_KITTY_THEME
 
 # BEGIN_KITTY_FONTS
-font_family      family='JetBrainsMonoNF' 
+font_family      family="JetBrainsMono Nerd Font"
 bold_font        auto
 italic_font      auto
 bold_italic_font auto
 font_size        13.0
 # END_KITTY_FONTS
 
-background_image /home/raianeeo/Pictures/Wallpapers/planta-tv.jpg
-background_image_layout cscaled
-background_tint 0.98
+# background_image /home/raianeeo/Pictures/Wallpapers/planta-tv.jpg
+# background_image_layout cscaled
+# background_tint 0.98
+# background_opacity 0.8
 
 # Smear cursor
 cursor_trail 3
@@ -26,7 +28,38 @@ cursor_trail_start_threshold 0
 
 # Define o tamanho inicial em células (colunas x linhas)
 remember_window_size  no
-initial_window_width  120c
+initial_window_width  140c
 initial_window_height 35c
 
 confirm_os_window_close 0
+
+map super+q quit
+map ctrl+alt+k  scroll_line_up
+map ctrl+alt+j  scroll_line_down
+
+# Config from neovim plugin knubie/vim-kitty-navigator
+map ctrl+shift+h neighboring_window left
+map ctrl+shift+j neighboring_window down
+map ctrl+shift+k neighboring_window up
+map ctrl+shift+l neighboring_window right
+
+# Toggle between normal and vim-like keybindings (vim-tmux-navigator doesn't work)
+# map --when-focus-on var:IS_VIM=true ctrl+h
+# map --when-focus-on var:IS_VIM=true ctrl+j
+# map --when-focus-on var:IS_VIM=true ctrl+k
+# map --when-focus-on var:IS_VIM=true ctrl+l
+#
+# allow_remote_control yes
+# listen_on unix:@mykitty
+
+enabled_layouts splits
+
+# Horizontal split (uma janela abaixo da outra)
+map ctrl+shift+minus launch --location=hsplit
+
+# Vertical split (uma janela ao lado da outra)
+map ctrl+shift+backslash launch --location=vsplit
+
+sync_to_monitor no
+
+clipboard_control write-clipboard write-primary read-clipboard read-primary

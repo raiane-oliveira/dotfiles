@@ -1,0 +1,10 @@
+@define-color base #150f26;
+/* fundo principal: roxo-noite do fundo da arte */
+@define-color innerbox #2b1f47;
+/* fundo secundário: roxo da multidão */
+@define-color color0 #e6f2fa;
+/* texto principal: branco-gelo da cidade */
+@define-color color1 #e4262f;
+/* quente/alerta: vermelho do símbolo da aranha */
+@define-color color2 #8ec5f0;
+/* ativo: azul-claro da névoa/cidade */
