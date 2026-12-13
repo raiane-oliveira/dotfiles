@@ -48,15 +48,15 @@ hl.config({
 
 		-- # https://wiki.hypr.land/Configuring/Variables/#blur
 		blur = {
-			enabled = true,
+			enabled = false,
 			size = 5,
 			passes = 3,
 
-			variant = "drops",
+			-- variant = "drops",
 
-			drops = {
-				speed = 3.0,
-			},
+			-- drops = {
+			-- 	speed = 3.0,
+			-- },
 
 			vibrancy = 0.1696,
 			new_optimizations = true,

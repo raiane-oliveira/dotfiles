@@ -12,9 +12,9 @@ theme="$type/$style"
 # Theme Elements
 if [[ ("$theme" == *'type-1'*) || ("$theme" == *'type-3'*) || ("$theme" == *'type-5'*) ]]; then
   list_col='1'
-  list_row='8'
+  list_row='9'
 elif [[ ("$theme" == *'type-2'*) || ("$theme" == *'type-4'*) ]]; then
-  list_col='8'
+  list_col='9'
   list_row='1'
 fi
 
@@ -28,7 +28,8 @@ if [[ "$layout" == 'NO' ]]; then
   option_5="󰏘 Look and Feel"
   option_6="󰍹 Monitors"
   option_7="󰖯 Windows"
-  option_8="󱗼 General"
+  option_8="󰐱 Plugins"
+  option_9="󱗼 General"
 else
   option_1="󰕮"
   option_2="󰌌"
@@ -37,7 +38,8 @@ else
   option_5="󰏘"
   option_6="󰍹"
   option_7="󰖯"
-  option_8="󱗼"
+  option_8="󰐱"
+  option_9="󱗼"
 fi
 
 # Toggle Actions
@@ -59,7 +61,7 @@ rofi_cmd() {
 
 # Pass variables to rofi dmenu
 run_rofi() {
-  echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5\n$option_6\n$option_7\n$option_8" | rofi_cmd
+  echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5\n$option_6\n$option_7\n$option_8\n$option_9" | rofi_cmd
 }
 
 # Execute Command
@@ -80,6 +82,8 @@ run_cmd() {
     configFile="monitors.lua"
   elif [[ "$1" == '--opt7' ]]; then
     configFile="windows.lua"
+  elif [[ "$1" == '--opt8' ]]; then
+    configFile="plugins.lua"
   else
     configDir="$HOME/.config/hypr"
     configFile="hyprland.lua"
@@ -115,5 +119,8 @@ $option_7)
   ;;
 $option_8)
   run_cmd --opt8
+  ;;
+$option_9)
+  run_cmd --opt9
   ;;
 esac

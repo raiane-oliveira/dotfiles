@@ -11,9 +11,10 @@ local menu = "~/.config/rofi/launchers/current || pkill rofi"
 -- # $clipboard = kitty --class clipse -e 'clipse'
 local clipboard = "clipse-gui"
 local powermenu = "~/.config/rofi/powermenu/current || pkill rofi"
-local browser = "brave"
-local screenshot = "hyprshot -m region --freeze --raw | swappy -f -"
--- # $screenshot = grim -g "$(slurp)" - | swappy -f -
+local browser = "zen-browser"
+local screenshot = function()
+	hl.plugin.hyprcapture.open_editor()
+end
 local playerctl = "~/.config/rofi/applets/bin/playerctl.sh || pkill rofi"
 local pkgmanager = "~/.config/rofi/applets/bin/pkgmanager.sh menu || pkill rofi"
 local miselang = "~/.config/rofi/applets/bin/mise-lang.sh menu || pkill rofi"
@@ -48,9 +49,8 @@ hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + CTRL + Space", hl.dsp.exec_cmd("handy --toggle-transcription --start-hidden"))
 hl.bind(mainMod .. " + CTRL + SHIFT + Space", hl.dsp.exec_cmd("pkill -9 handy"))
 
--- Opens HyprQuickFrame - Decided on-the-fly whether to Edit, Save, or Copy
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
-hl.bind("PRINT", hl.dsp.exec_cmd(screenshot))
+hl.bind(mainMod .. " + SHIFT + S", screenshot)
+hl.bind("PRINT", screenshot)
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/scripts/toggle_wayscriber.sh"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("pkill -9 wayscriber"))
@@ -109,12 +109,24 @@ hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "u" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "d" }))
 
 -- Grupos de janelas
-hl.bind(mainMod .. " + TAB", hl.dsp.group.next())
-hl.bind(mainMod .. " + SHIFT + TAB", hl.dsp.group.prev())
+hl.bind("ALT + TAB", hl.dsp.group.next())
+hl.bind("ALT + SHIFT + TAB", hl.dsp.group.prev())
 
 hl.bind("ALT + SHIFT + l", hl.dsp.group.move_window({ direction = "f" }))
 hl.bind("ALT + SHIFT + h", hl.dsp.group.move_window({ direction = "b" }))
 hl.bind("ALT + k", hl.dsp.window.move({ out_of_group = "up" }))
+
+-- Plugins
+
+-- Toggle overview on the current monitor using SUPER + TAB
+hl.bind(mainMod .. " + TAB", function()
+	hl.plugin.overview.toggle()
+end, { description = "Toggle Hyprspace overview" })
+
+-- Toggle overview on all monitors
+hl.bind(mainMod .. " + SHIFT + TAB", function()
+	hl.plugin.overview.toggle("all")
+end, { description = "Toggle Hyprspace overview on all monitors" })
 
 -- Switch workspaces with mainMod + [0-9]
 for i = 1, 9 do

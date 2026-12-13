@@ -2,7 +2,7 @@
 --- ENVIRONMENT VARIABLES ---
 -----------------------------
 
-hl.env("HYPRCURSOR_THEME", "everforest-cursors-light")
+hl.env("HYPRCURSOR_THEME", "BreezeX-RosePineDawn-Linux")
 hl.env("XCURSOR_SIZE", "30")
 hl.env("HYPRCURSOR_SIZE", "30")
 
