@@ -74,12 +74,12 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git --exclude node_modules"
 
 # FZF Rose pine theme
-# export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \
-# --color=fg:#908caa,bg:#191724,hl:#ebbcba
-# --color=fg+:#e0def4,bg+:#26233a,hl+:#ebbcba
-# --color=border:#403d52,header:#31748f,gutter:#191724
-# --color=spinner:#f6c177,info:#9ccfd8
-# --color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \
+--color=fg:#908caa,bg:#191724,hl:#ebbcba
+--color=fg+:#e0def4,bg+:#26233a,hl+:#ebbcba
+--color=border:#403d52,header:#31748f,gutter:#191724
+--color=spinner:#f6c177,info:#9ccfd8
+--color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
 
 # FZF Mellow theme
 # export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \
@@ -90,12 +90,12 @@ export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git
 # --color=pointer:#ea83a5,marker:#e29eca,prompt:#e6b99d"
 
 # FZF Evergarden Winter Green theme
-export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \
---color=fg:#f8f9e8,bg:#1e2528,hl:#f57f82 \
---color=fg+:#f8f9e8,bg+:#374145,hl+:#f5d098 \
---color=border:#262f33,header:#b2caed,gutter:#1e2528 \
---color=spinner:#f3c0e5,info:#96b4aa \
---color=pointer:#cbe3b3,marker:#b3e3ca,prompt:#cbe3b3"
+# export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \
+# --color=fg:#f8f9e8,bg:#1e2528,hl:#f57f82 \
+# --color=fg+:#f8f9e8,bg+:#374145,hl+:#f5d098 \
+# --color=border:#262f33,header:#b2caed,gutter:#1e2528 \
+# --color=spinner:#f3c0e5,info:#96b4aa \
+# --color=pointer:#cbe3b3,marker:#b3e3ca,prompt:#cbe3b3"
 
 # FZF Everforest Dark Medium theme
 # export FZF_DEFAULT_OPTS="--height 50% --layout=default --border \

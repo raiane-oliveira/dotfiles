@@ -1,26 +1,32 @@
+@import './colors/purple-spider.css';
+
 window {
-    background-color: #2d353b;
-    border-radius: 10px;
-    border: 2px solid #3d484d;
+  background-color: @base;
+  border-radius: 10px;
+  border: 2px solid @innerbox;
 }
 
 #osd {
-    background-color: #2d353b;
-    color: #d3c6aa;
-    padding: 0px;
+  background-color: @base;
+  color: @color0;
+  padding: 0px;
 }
 
 #osd:muted {
-    color: #e67e80;
+  color: @color1;
+}
+
+trough {
+  background-color: @innerbox;
+  border-radius: 5px;
 }
 
 progress {
-    background-color: #a7c080;
-    border-radius: 5px;
+  background-color: @color2;
+  border-radius: 5px;
 }
 
 /* progress > trough > highlight { */
 /*     background-color: #a7c080; */
 /*     border-radius: 5px; */
 /* } */
-

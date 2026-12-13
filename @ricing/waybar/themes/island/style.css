@@ -109,7 +109,7 @@ tooltip {
 }
 
 #workspaces button:hover {
-  background: @color0;
+  background: @color1;
   color: @base;
 }
 

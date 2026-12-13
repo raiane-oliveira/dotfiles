@@ -29,6 +29,11 @@ hl.config({
 		rounding = 10,
 		rounding_power = 2,
 
+		-- Enable window wobble
+		wobble = {
+			enabled = true,
+		},
+
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
 		inactive_opacity = 0.90,
@@ -46,6 +51,12 @@ hl.config({
 			enabled = true,
 			size = 5,
 			passes = 3,
+
+			variant = "drops",
+
+			drops = {
+				speed = 3.0,
+			},
 
 			vibrancy = 0.1696,
 			new_optimizations = true,
