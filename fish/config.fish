@@ -110,7 +110,7 @@ export FZF_CTRL_T_OPTS="--preview 'bat --color=always -n --line-range=:500 {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
 
 # Change default bat theme
-export BAT_THEME="Catppuccin Mocha"
+export BAT_THEME="Rose-Pine"
 
 zoxide init fish | source
 

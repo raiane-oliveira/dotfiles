@@ -7,7 +7,7 @@ hl.config({
 		overview = {
 			onBottom = false,
 			autoDrag = true,
-			disableBlur = false,
+			disableBlur = true,
 			overrideGaps = false,
 		},
 		dynamic_cursors = {
