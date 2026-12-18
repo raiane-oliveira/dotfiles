@@ -25,25 +25,24 @@ name = "rose-pine"
 # dark_name = "catppuccin"
 
 auto_switch = false
+
 [theme.custom]
-# Cores extraídas direto do seu tmux.conf (Everforest Dark Medium).
-# Comente qualquer linha individual para voltar à cor default do tema acima.
-accent      = "#a7c080" # everforest_green (accent = seu status-left ativo)
-panel_bg    = "#2d353b" # everforest_bg0
-surface0    = "#343f44" # everforest_bg1
-surface1    = "#3d484d" # everforest_bg2
-surface_dim = "#232a2e" # everforest_bg_dim
-overlay0    = "#7a8478" # everforest_grey0
-overlay1    = "#859289" # everforest_grey1
-text        = "#d3c6aa" # everforest_fg
-subtext0    = "#9da9a0" # everforest_grey2
-mauve       = "#d699b6" # everforest_purple
-green       = "#a7c080" # everforest_green
-yellow      = "#dbbc7f" # everforest_yellow
-red         = "#e67e80" # everforest_red
-blue        = "#7fbbb3" # everforest_blue
-teal        = "#83c092" # everforest_aqua
-peach       = "#e69875" # everforest_orange
+# accent      = "#a7c080" # everforest_green (accent = seu status-left ativo)
+# panel_bg    = "#2d353b" # everforest_bg0
+# surface0    = "#343f44" # everforest_bg1
+# surface1    = "#3d484d" # everforest_bg2
+# surface_dim = "#232a2e" # everforest_bg_dim
+# overlay0    = "#7a8478" # everforest_grey0
+# overlay1    = "#859289" # everforest_grey1
+# text        = "#d3c6aa" # everforest_fg
+# subtext0    = "#9da9a0" # everforest_grey2
+# mauve       = "#d699b6" # everforest_purple
+# green       = "#a7c080" # everforest_green
+# yellow      = "#dbbc7f" # everforest_yellow
+# red         = "#e67e80" # everforest_red
+# blue        = "#7fbbb3" # everforest_blue
+# teal        = "#83c092" # everforest_aqua
+# peach       = "#e69875" # everforest_orange
 
 [terminal]
 # No seu tmux.conf: `set -g default-terminal "screen-256color"` +
@@ -183,7 +182,7 @@ prompt_new_workspace_name = true
 
 # Cor de destaque da UI (bordas, seleção, navegação) — usando o verde
 # do everforest, mesma cor do seu status-left ativo no tmux:
-accent = "#a7c080"
+# accent = "#a7c080"
 
 # Sem equivalente direto no tmux (status-position bottom era do tmux
 # status bar, o herdr tem sua própria sidebar). Ajuste se quiser:
