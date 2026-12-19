@@ -2,6 +2,12 @@
 ---- MONITORS ----
 ------------------
 
+hl.config({
+	render = {
+		cm_auto_hdr = 0,
+	},
+})
+
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
 	output = "HDMI-A-1",

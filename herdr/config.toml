@@ -132,19 +132,28 @@ detach = "prefix+d"
 
 [[keys.command]]
 # ----------------------------------------------------------------------
-# POPUP DO OPENCODE
-# tmux: `bind C-o popup -E -d "#{pane_current_path}" -w 90% -h 90% "opencode"`
-# Abre o opencode num popup, no diretório do pane atual, ocupando 90%x90%.
+# POPUP DO YAZI
+# tmux: `bind C-o popup -E -d "#{pane_current_path}" -w 90% -h 90% "yazi"`
+# Abre o yazi num popup, no diretório do pane atual, ocupando 90%x90%.
 # ----------------------------------------------------------------------
 key = "prefix+ctrl+o"
 type = "popup"
-command = "opencode"
-description = "abrir opencode (popup)"
+command = "yazi"
+description = "abrir yazi (popup)"
 width = "90%"
 height = "90%"
 
-# Se não usa mais opencode, é só apagar (ou comentar) o bloco [[keys.command]]
+# Se não usa mais o yazi, é só apagar (ou comentar) o bloco [[keys.command]]
 # inteiro acima.
+
+[[keys.command]]
+# POPUP DO LAZYGIT (mesmo comportamento do yazi acima)
+key = "prefix+ctrl+l"
+type = "popup"
+command = "lazygit"
+description = "abrir lazygit (popup)"
+width = "90%"
+height = "90%"
 
 [[keys.command]]
 key = "ctrl+h"

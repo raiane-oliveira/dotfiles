@@ -1,149 +1,162 @@
-# vim:fileencoding=utf-8:foldmethod=marker
+# Rose Pine (custom) — base: flavors/rose-pine.yazi, ajustes por cima.
+# Tema anterior em theme-everforest-soft.toml
+#
+# Paleta:
+#   base #191724  surface #1f1d2e  overlay #26233a
+#   muted #6e6a86 subtle #908caa   text #e0def4
+#   love #eb6f92  gold #f6c177     rose #ebbcba
+#   pine #31748f  foam #9ccfd8     iris #c4a7e7
+#   hl_low #21202e hl_med #403d52  hl_high #524f67
+
+[flavor]
+dark  = "rose-pine"
+light = "rose-pine"
 
 # : Manager {{{
-
 [mgr]
-cwd = { fg = "#a7c080" } # Soft Green
+cwd = { fg = "#c4a7e7", bold = true }
 
-# Find
-find_keyword  = { fg = "#d3c6aa", italic = true }                # Soft beige
-find_position = { fg = "#e8a2af", bg = "reset", italic = true }  # Soft red
+find_keyword  = { fg = "#f6c177", bold = true, italic = true, underline = true }
+find_position = { fg = "#eb6f92", bg = "reset", bold = true, italic = true }
 
-# Marker
-marker_selected = { fg = "#a7c080", bg = "#a7c080" } # Soft Green
-marker_copied   = { fg = "#d3c6aa", bg = "#d3c6aa" } # Soft beige
-marker_cut      = { fg = "#e8a2af", bg = "#e8a2af" } # Soft red
+marker_copied   = { fg = "#9ccfd8", bg = "#9ccfd8" }
+marker_cut      = { fg = "#eb6f92", bg = "#eb6f92" }
+marker_marked   = { fg = "#ebbcba", bg = "#ebbcba" }
+marker_selected = { fg = "#f6c177", bg = "#f6c177" }
 
-# Border
+count_copied   = { fg = "#191724", bg = "#9ccfd8", bold = true }
+count_cut      = { fg = "#191724", bg = "#eb6f92", bold = true }
+count_selected = { fg = "#191724", bg = "#f6c177", bold = true }
+
 border_symbol = "│"
-border_style  = { fg = "#687d68" } # Muted Green
-
-# Highlighting
-syntect_theme = "~/.config/bat/themes/Everforest-Soft.tmTheme"
-
+border_style  = { fg = "#403d52" }
 # : }}}
 
+# : Linha selecionada (hover) {{{
+# Em vez de inverter as cores, usa um fundo suave + texto iris
+[indicator]
+parent  = { fg = "#e0def4", bg = "#26233a", reversed = false, bold = true }
+current = { fg = "#c4a7e7", bg = "#403d52", reversed = false, bold = true }
+preview = { bg = "#26233a", underline = false }
+# : }}}
 
 # : Tabs {{{
-
 [tabs]
-active   = { fg = "#2c313a", bg = "#d3c6aa" }   # Dark background, Soft beige foreground
-inactive = { fg = "#a7c080", bg = "#434c5e" }   # Soft Green on muted dark
-
+active   = { fg = "#191724", bg = "#c4a7e7", bold = true }
+inactive = { fg = "#908caa", bg = "#26233a" }
 # : }}}
-
 
 # : Mode {{{
-
 [mode]
-normal_main = { fg = "#2c313a", bg = "#d3c6aa", bold = true } # Dark background, Soft beige foreground
-select_main = { fg = "#2c313a", bg = "#a7c080", bold = true } # Dark background, Soft Green foreground
-unset_main  = { fg = "#2c313a", bg = "#e8a2af", bold = true } # Dark background, Soft red foreground
+normal_main = { fg = "#191724", bg = "#c4a7e7", bold = true }
+normal_alt  = { fg = "#c4a7e7", bg = "#403d52" }
 
+select_main = { fg = "#191724", bg = "#f6c177", bold = true }
+select_alt  = { fg = "#f6c177", bg = "#403d52" }
+
+unset_main = { fg = "#191724", bg = "#eb6f92", bold = true }
+unset_alt  = { fg = "#eb6f92", bg = "#403d52" }
 # : }}}
-
 
 # : Status {{{
-
 [status]
-sep_left  = { open = "", close = "" }
-sep_right = { open = "", close = "" }
+perm_sep   = { fg = "#524f67" }
+perm_type  = { fg = "#c4a7e7" }
+perm_read  = { fg = "#f6c177" }
+perm_write = { fg = "#eb6f92" }
+perm_exec  = { fg = "#9ccfd8" }
 
-# Progress
-progress_label  = { fg = "#ffffff", bold = true }
-progress_normal = { fg = "#d3c6aa", bg = "#434c5e" } # Soft beige on muted dark
-progress_error  = { fg = "#e8a2af", bg = "#434c5e" } # Soft red on muted dark
-
-# Permissions
-perm_type  = { fg = "#d3c6aa" } # Soft beige
-perm_read  = { fg = "#d3c6aa" } # Soft beige
-perm_write = { fg = "#e8a2af" } # Soft red
-perm_exec  = { fg = "#a7c080" } # Soft Green
-perm_sep   = { fg = "#687d68" } # Muted Green
-
+progress_label  = { fg = "#e0def4", bold = true }
+progress_normal = { fg = "#c4a7e7", bg = "#26233a" }
+progress_error  = { fg = "#eb6f92", bg = "#26233a" }
 # : }}}
 
-
-# : Input {{{
+# : Pickers / inputs {{{
+[pick]
+border   = { fg = "#c4a7e7" }
+active   = { fg = "#c4a7e7", bg = "#403d52", bold = true }
+inactive = { fg = "#908caa" }
 
 [input]
-border   = { fg = "#d3c6aa" }    # Soft beige
-title    = {}
-value    = {}
-selected = { reversed = true }
+border   = { fg = "#c4a7e7" }
+title    = { fg = "#c4a7e7", bold = true }
+value    = { fg = "#e0def4" }
+selected = { bg = "#403d52" }
 
-# : }}}
-
-
-# : Pick {{{
-
-[pick]
-border   = { fg = "#d3c6aa" } # Soft beige
-active   = { fg = "#e8a2af" } # Soft red
-inactive = {}
-
-# : }}}
-
-
-# : Tasks {{{
+[cmp]
+border   = { fg = "#c4a7e7" }
+active   = { fg = "#c4a7e7", bg = "#403d52", bold = true }
+inactive = { fg = "#908caa" }
 
 [tasks]
-border  = { fg = "#d3c6aa" }    # Soft beige
-title   = {}
-hovered = { underline = true }
-
-# : }}}
-
-
-# : Which {{{
+border  = { fg = "#c4a7e7" }
+title   = { fg = "#c4a7e7", bold = true }
+hovered = { fg = "#c4a7e7", bg = "#403d52", bold = true, reversed = false }
 
 [which]
-mask           = { bg = "#2c313a" }            # Dark background
-cand           = { fg = "#a7c080" }            # Soft Green
-rest           = { fg = "#d3c6aa" }            # Soft beige
-desc           = { fg = "#e8a2af" }            # Soft red
-separator      = "  "
-separator_style = { fg = "#434c5e" }           # Muted dark
+mask            = { bg = "#1f1d2e" }
+cand            = { fg = "#9ccfd8", bold = true }
+rest            = { fg = "#6e6a86" }
+desc            = { fg = "#ebbcba" }
+separator_style = { fg = "#524f67" }
 
-# : }}}
+[confirm]
+border  = { fg = "#c4a7e7" }
+title   = { fg = "#eb6f92", bold = true }
+btn_yes = { fg = "#191724", bg = "#c4a7e7", bold = true }
+btn_no  = { fg = "#e0def4", bg = "#403d52" }
 
+[spot]
+border   = { fg = "#c4a7e7" }
+title    = { fg = "#c4a7e7", bold = true }
+tbl_col  = { fg = "#9ccfd8" }
+tbl_cell = { fg = "#191724", bg = "#c4a7e7", bold = true }
 
-# : Help {{{
+[notify]
+title_info  = { fg = "#9ccfd8" }
+title_warn  = { fg = "#f6c177" }
+title_error = { fg = "#eb6f92" }
 
 [help]
-on      = { fg = "#e8a2af" }                     # Soft red
-run     = { fg = "#a7c080" }                     # Soft Green
-desc    = { fg = "#d3c6aa" }                     # Soft beige
-hovered = { bg = "#434c5e", bold = true }        # Muted dark background
-footer  = { fg = "#2c313a", bg = "#d3c6aa" }     # Dark background, Soft beige foreground
-
+on      = { fg = "#c4a7e7" }
+run     = { fg = "#9ccfd8" }
+desc    = { fg = "#908caa" }
+hovered = { fg = "#c4a7e7", bg = "#403d52", bold = true, reversed = false }
+footer  = { fg = "#908caa", bg = "#26233a" }
 # : }}}
 
-
-# : File-specific styles {{{
-
+# : Cores por tipo de arquivo {{{
 [filetype]
-
 rules = [
-  # Images
-  { mime = "image/*", fg = "#a7c080" }, # Soft Green
+  # Imagens / mídia
+  { mime = "image/*", fg = "#c4a7e7" },
+  { mime = "{audio,video}/*", fg = "#f6c177" },
 
-  # Videos
-  { mime = "video/*", fg = "#d3c6aa" }, # Soft beige
-  { mime = "audio/*", fg = "#d3c6aa" }, # Soft beige
+  # Arquivos compactados
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#eb6f92" },
 
-  # Archives
-  { mime = "application/zip",             fg = "#e8a2af" }, # Soft red
-  { mime = "application/gzip",            fg = "#e8a2af" }, # Soft red
-  { mime = "application/x-tar",           fg = "#e8a2af" }, # Soft red
-  { mime = "application/x-bzip",          fg = "#e8a2af" }, # Soft red
-  { mime = "application/x-bzip2",         fg = "#e8a2af" }, # Soft red
-  { mime = "application/x-7z-compressed", fg = "#e8a2af" }, # Soft red
-  { mime = "application/x-rar",           fg = "#e8a2af" }, # Soft red
+  # Documentos
+  { mime = "application/{pdf,doc,rtf}", fg = "#ebbcba" },
 
-  # Fallback
-  { url = "*",  fg = "#d3c6aa" }, # Soft beige
-  { url = "*/", fg = "#d3c6aa" }, # Soft beige
+  # Especiais
+  { url = "*", is = "orphan", fg = "#eb6f92", italic = true },
+  { url = "*", is = "dummy",  fg = "#eb6f92" },
+  { url = "*/", is = "dummy", fg = "#eb6f92" },
+  { url = "*", is = "link", fg = "#9ccfd8", italic = true },
+  { url = "*", is = "exec", fg = "#9ccfd8", bold = true },
+
+  # Pastas e demais arquivos
+  { url = "*/", fg = "#9ccfd8", bold = true },
+  { url = "*", fg = "#e0def4" },
 ]
+# : }}}
 
+# : Ícones (pastas em iris, executáveis em foam) {{{
+[icon]
+prepend_conds = [
+  { if = "dir & hovered", text = "", fg = "#c4a7e7" },
+  { if = "dir", text = "", fg = "#c4a7e7" },
+  { if = "exec", text = "", fg = "#9ccfd8" },
+  { if = "link", text = "", fg = "#908caa" },
+]
 # : }}}
