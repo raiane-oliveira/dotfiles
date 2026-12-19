@@ -14,6 +14,7 @@ Most of them are in the path `~/.config`. Those that aren't are listed below:
 - `wezterm/.wezterm.lua` -> `~/.wezterm.lua`
 - `@ricing/*` -> `~/.config/*`
 - `applications/` -> `~/.local/share/`
+- `claude/CLAUDE.md`, `claude/settings.json`, `claude/skills/aula-interativa` -> `~/.claude/`
 
 ## Themes and Icons for GTK3/4
 

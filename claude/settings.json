@@ -1,0 +1,16 @@
+{
+  "enabledPlugins": {
+    "langwatch@langwatch": true
+  },
+  "extraKnownMarketplaces": {
+    "langwatch": {
+      "source": {
+        "source": "github",
+        "repo": "langwatch/agent-plugin"
+      }
+    }
+  },
+  "theme": "auto",
+  "autoCompactEnabled": true,
+  "model": "sonnet"
+}

@@ -1,0 +1,17 @@
+# Nunca versionar: segredos, estado e temporários do Claude Code
+settings.local.json
+.credentials.json
+history.jsonl
+projects/
+sessions/
+session-env/
+shell-snapshots/
+file-history/
+cache/
+debug/
+telemetry/
+plugins/
+backups/
+plans/
+state/
+daemon*
