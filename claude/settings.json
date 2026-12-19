@@ -1,4 +1,5 @@
 {
+  "model": "sonnet",
   "enabledPlugins": {
     "langwatch@langwatch": true
   },
@@ -11,6 +12,6 @@
     }
   },
   "theme": "auto",
-  "autoCompactEnabled": true,
-  "model": "sonnet"
+  "editorMode": "vim",
+  "autoCompactEnabled": true
 }
