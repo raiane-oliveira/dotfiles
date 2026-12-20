@@ -3,15 +3,15 @@ set -euo pipefail
 
 root=$(git -C "${1:-$PWD}" rev-parse --show-toplevel 2>/dev/null || realpath "${1:-$PWD}")
 
-first=$(
+lastModified=$(
   {
     git -C "$root" diff --name-only --diff-filter=d HEAD 2>/dev/null
     git -C "$root" ls-files --others --exclude-standard 2>/dev/null
-  } | head -n 1 || true
+  } | (cd "$root" && xargs -r -d '\n' ls -t --) | head -n 1 || true
 )
 
 cmd="nvim"
-[[ -n "$first" ]] && cmd="nvim $(printf '%q' "$first")"
+[[ -n "$lastModified" ]] && cmd="nvim $(printf '%q' "$lastModified")"
 
 if [[ -n "${HERDR_ENV:-}" ]]; then
   pane=$(herdr tab create --cwd "$root" --label review --focus |
@@ -24,4 +24,4 @@ else
   exit 1
 fi
 
-echo "Neovim aberto em $root${first:+ ($first)}"
+echo "Neovim aberto em $root${lastModified:+ ($lastModified)}"
