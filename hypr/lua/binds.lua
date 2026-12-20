@@ -21,6 +21,7 @@ local miselang = "~/.config/rofi/applets/bin/mise-lang.sh menu || pkill rofi"
 local editconfigs = "~/.config/rofi/applets/bin/dotfiles-edit-menu.sh || pkill rofi"
 local setwallpaper = "~/.config/rofi/applets/bin/wallpapers.sh || pkill rofi"
 local raianeflix = "~/.config/rofi/applets/bin/raianeflix.sh || pkill rofi"
+local askai = "~/.config/rofi/applets/bin/ask-ai.sh || pkill rofi"
 
 -------------------
 --- KEYBINDINGS ---
@@ -67,6 +68,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(setwallpaper))
 hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("[float] " .. raianeflix))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/rofi/applets/bin/change-waybar.sh || pkill rofi"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(askai))
 
 -- Move focus with mainMod + hjkl (vim style)
 hl.bind(mainMod .. " + CTRL + l", hl.dsp.focus({ direction = "right" }))
