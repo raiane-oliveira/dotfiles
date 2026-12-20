@@ -27,6 +27,11 @@ map("n", "<leader>bn", "<cmd>enew<CR>", { desc = "New buffer" })
 map("n", "<Tab>", "<cmd>tabnext<CR>", { desc = "Next tab" })
 map("n", "<S-Tab>", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
 
+map("n", "<leader>mc", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
 -- Remove os keymaps padrão do LazyVim pra Ctrl+h/j/k/l abrirem espaço
 -- pro vim-herdr-navigation
 del("n", "<C-h>")
