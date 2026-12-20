@@ -133,10 +133,10 @@ detach = "prefix+d"
 [[keys.command]]
 # ----------------------------------------------------------------------
 # POPUP DO YAZI
-# tmux: `bind C-o popup -E -d "#{pane_current_path}" -w 90% -h 90% "yazi"`
+# tmux: `bind C-y popup -E -d "#{pane_current_path}" -w 90% -h 90% "yazi"`
 # Abre o yazi num popup, no diretório do pane atual, ocupando 90%x90%.
 # ----------------------------------------------------------------------
-key = "prefix+ctrl+o"
+key = "prefix+ctrl+y"
 type = "popup"
 command = "yazi"
 description = "abrir yazi (popup)"
