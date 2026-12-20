@@ -72,7 +72,7 @@ run_rofi() {
 # Execute Command
 run_cmd() {
   configDir="$HOME/dotfiles"
-  configFile="$HOME/dotfiles"
+  configFile=""
 
   if [[ "$1" == '--opt2' ]]; then
     exec "$HOME/dotfiles/@ricing/rofi/applets/bin/rofi-configs.sh"
@@ -105,7 +105,7 @@ run_cmd() {
   fi
 
   cd "$configDir" || exit
-  kitty --title "Editing $(shorten_path "$configFile")" -- bash -c "nvim $configFile $currentTheme"
+  kitty --title "Editing $(shorten_path "$configDir")" -- bash -c "nvim $configFile $currentTheme"
 
 }
 

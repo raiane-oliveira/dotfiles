@@ -16,12 +16,12 @@ no=''
 # Imagem no TOPO: imagebox ocupa a linha de cima (width), botões abaixo
 
 mode_menu() {
-  printf "󰏗  Pacman\n󰣇 AUR / yay\n󰋚  Instalados" | rofi \
+  printf "󰏗  Pacman\n󰣇 AUR / yay\n󰏖  Flatpak\n󰋚  Instalados" | rofi \
     -dmenu \
     -theme "${theme}" \
-    -theme-str 'window {location: center; anchor: center; width: 400px;}' \
+    -theme-str 'window {location: center; anchor: center; width: 520px;}' \
     -theme-str 'inputbar { enabled: false; border-radius: 15px 15px 0px 0px;}' \
-    -theme-str 'listview {columns: 3; lines: 1; spacing: 0px; padding: 12px 8px;}' \
+    -theme-str 'listview {columns: 4; lines: 1; spacing: 0px; padding: 12px 8px;}' \
     -theme-str 'element {border-radius: 8px; padding: 12px 6px;}' \
     -theme-str 'element-text {horizontal-align: 0.5;}' \
     -theme-str 'element selected.normal {background-color: @selected;}' \
@@ -167,9 +167,30 @@ run_aur() {
     "yay -S --needed ${pkg}; echo; echo '── Concluído. Pressione ENTER para fechar.'; read"
 }
 
+run_flatpak() {
+  local pkg
+  pkg=$(flatpak remote-ls --user --app --columns=application 2>/dev/null | sort -u | _rofi_with_sidebar \
+    "󰏖 Flatpak" \
+    "↩ selecionar  |  Esc cancelar")
+
+  [[ -z "$pkg" ]] && exit 0
+
+  if flatpak info --user "${pkg}" &>/dev/null; then
+    run_uninstall "${pkg}" "Desinstalando pacote (Flatpak)" "flatpak uninstall --user" || exit 0
+    return
+  fi
+
+  local answer
+  answer=$(confirm_install "$pkg" "flatpak")
+  [[ "$answer" != "$yes" ]] && exit 0
+
+  kitty --title "Instalando do Flatpak" -- bash -c \
+    "flatpak install --user ${pkg}; echo; echo '── Concluído. Pressione ENTER para fechar.'; read"
+}
+
 run_installed() {
   local pkg
-  pkg=$(yay -Qqe 2>/dev/null | _rofi_with_sidebar \
+  pkg=$({ yay -Qqe; flatpak list --user --app --columns=application; } 2>/dev/null | _rofi_with_sidebar \
     "󰋚 Instalados" \
     "↩ selecionar  |  Esc cancelar")
 
@@ -197,7 +218,13 @@ run_installed() {
   case "$action" in
   "Ver info")
     local info
-    info=$(yay -Qi "${pkg}" 2>/dev/null || pacman -Qi "${pkg}" 2>/dev/null)
+    if pacman -Qi "${pkg}" &>/dev/null; then
+      info=$(pacman -Qi "${pkg}" 2>/dev/null)
+    elif flatpak info --user "${pkg}" &>/dev/null; then
+      info=$(flatpak info --user "${pkg}" 2>/dev/null)
+    else
+      info=$(yay -Qi "${pkg}" 2>/dev/null)
+    fi
     echo "${info}" | rofi \
       -dmenu \
       -p "󰋚 ${pkg}" \
@@ -233,6 +260,8 @@ run_installed() {
   "Desinstalar")
     if pacman -Qi "${pkg}" &>/dev/null; then
       run_uninstall "${pkg}" "Desinstalando pacote" "sudo pacman -Rns" || exit 0
+    elif flatpak info --user "${pkg}" &>/dev/null; then
+      run_uninstall "${pkg}" "Desinstalando pacote (Flatpak)" "flatpak uninstall --user" || exit 0
     else
       run_uninstall "${pkg}" "Desinstalando pacote" "yay -Rns" || exit 0
     fi
@@ -251,6 +280,7 @@ if [[ "$MODE" == "menu" ]]; then
   case "$CHOICE" in
   *"Pacman"*) run_install ;;
   *"AUR"*) run_aur ;;
+  *"Flatpak"*) run_flatpak ;;
   *"Instalados"*) run_installed ;;
   esac
   exit 0
@@ -259,9 +289,10 @@ fi
 case "$MODE" in
 install) run_install ;;
 aur) run_aur ;;
+flatpak) run_flatpak ;;
 installed) run_installed ;;
 *)
-  echo "Uso: $0 [menu|install|aur|installed]"
+  echo "Uso: $0 [menu|install|aur|flatpak|installed]"
   exit 1
   ;;
 esac
