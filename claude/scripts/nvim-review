@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(git -C "${1:-$PWD}" rev-parse --show-toplevel 2>/dev/null || realpath "${1:-$PWD}")
+cmd="cd $(printf '%q' "$root") && nvim ."
+
+if [[ -n "${HERDR_ENV:-}" ]]; then
+  pane=$(herdr tab create --cwd "$root" --label review --focus |
+    sed -E 's/.*"root_pane":\{[^}]*"pane_id":"([^"]+)".*/\1/')
+  herdr pane run "$pane" nvim . >/dev/null
+elif [[ -n "${TMUX:-}" ]]; then
+  tmux new-window -c "$root" -n review nvim .
+else
+  echo "Nenhum multiplexador (herdr/tmux) detectado. Rode: $cmd" >&2
+  exit 1
+fi
+
+echo "Neovim aberto em $root"
