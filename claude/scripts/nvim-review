@@ -7,7 +7,7 @@ first=$(
   {
     git -C "$root" diff --name-only --diff-filter=d HEAD 2>/dev/null
     git -C "$root" ls-files --others --exclude-standard 2>/dev/null
-  } | head -n 1
+  } | head -n 1 || true
 )
 
 cmd="nvim"
