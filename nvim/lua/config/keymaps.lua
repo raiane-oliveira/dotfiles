@@ -34,4 +34,4 @@ del("n", "<C-j>")
 del("n", "<C-k>")
 del("n", "<C-l>")
 
-dofile(vim.fn.expand("~/src/vim-herdr-navigation/editor/nvim.lua"))
+dofile(vim.fn.expand("~/.config/herdr/vim-herdr-navigation/editor/nvim.lua"))
