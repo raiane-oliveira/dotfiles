@@ -48,42 +48,7 @@ customCommands:
       - type: "menuFromCommand"
         title: "AI Commit Message"
         key: "Msg"
-        command: |
-          bash -c '
-          opencode run --model opencode/deepseek-v4-flash-free "Generate a single concise git commit message for the staged diff below.
-
-          $(git diff --cached)
-
-          Criteria:
-
-          - Follow conventional commits format: <type>(<scope>): <description>
-          - Only include scope if directly relevant
-          - Abstract to intent and impact, not raw edits
-          - Be clear, concise, and meaningful in project history
-          - If multiple changes exist, synthesize into one coherent summary
-          - Commit message must have a maximum of 75 characters
-
-          Examples:
-
-          fix(app): add password regex validation
-          test(unit): add missing edge case coverage
-          refactor(api): simplify request handling
-          style: remove unused imports
-
-          Recent commits for tone reference:
-
-          $(git log -n 10 --pretty=format:'"'"'%h %s'"'"')
-
-          Output rules:
-
-          - Output ONLY the raw commit message
-          - No markdown
-          - No backticks
-          - No explanations
-          - No extra whitespace
-
-          Think carefully and produce the best single summary." 2>/dev/null | tail -n 1
-          '
+        command: "/home/raianeeo/.config/lazygit/ai-commit-msg.sh"
         filter: "^(?P<raw>.+)$"
         valueFormat: "{{ .raw }}"
         labelFormat: "{{ .raw | green }}"
