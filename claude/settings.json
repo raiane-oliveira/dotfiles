@@ -13,20 +13,19 @@
     "OTEL_EXPORTER_OTLP_ENDPOINT": "https://app.langwatch.ai/api/otel",
     "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code"
   },
-  "otelHeadersHelper": "bash \"$HOME/.claude/scripts/langwatch-otel-headers\"",
-  "model": "sonnet",
-  "enabledPlugins": {
-    "langwatch@langwatch": true
-  },
-  "extraKnownMarketplaces": {
-    "langwatch": {
-      "source": {
-        "source": "github",
-        "repo": "langwatch/agent-plugin"
-      }
-    }
-  },
+  "model": "opus",
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/review-shortcut.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "matcher": "^(startup|resume|clear|compact|fork)$",
@@ -40,6 +39,18 @@
       }
     ]
   },
+  "enabledPlugins": {
+    "langwatch@langwatch": true
+  },
+  "extraKnownMarketplaces": {
+    "langwatch": {
+      "source": {
+        "source": "github",
+        "repo": "langwatch/agent-plugin"
+      }
+    }
+  },
+  "otelHeadersHelper": "bash \"$HOME/.claude/scripts/langwatch-otel-headers\"",
   "theme": "auto",
   "editorMode": "vim",
   "autoCompactEnabled": true

@@ -1,9 +1,6 @@
 ---
 description: Abre o neovim na raiz do projeto, em uma nova aba, para revisar as alterações
-allowed-tools: Bash($HOME/.claude/scripts/nvim-review:*)
-model: claude-haiku-5-5
+disable-model-invocation: true
 ---
 
-!`$HOME/.claude/scripts/nvim-review`
-
-Informe apenas o resultado acima, sem comentários adicionais.
+Executado pelo hook UserPromptSubmit `review-shortcut.sh`, que bloqueia este prompt antes de chegar ao modelo. Se esta mensagem chegou até você, responda apenas: "Hook review-shortcut não está ativo."

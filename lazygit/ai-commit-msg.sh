@@ -23,6 +23,7 @@ style: remove unused imports"
   --model haiku \
   --tools "" \
   --strict-mcp-config \
+  --settings '{"disableAllHooks": true}' \
   --disable-slash-commands \
   --no-session-persistence \
   --system-prompt "$SYSTEM_PROMPT" \
