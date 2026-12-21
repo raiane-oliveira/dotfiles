@@ -156,6 +156,15 @@ width = "90%"
 height = "90%"
 
 [[keys.command]]
+# Neovim no arquivo modificado mais recentemente do repositório do pane atual.
+key = "prefix+ctrl+r"
+type = "popup"
+command = "\"$HOME/.claude/scripts/nvim-review.sh\" --here \"${HERDR_ACTIVE_PANE_CWD:-$PWD}\""
+description = "abrir nvim review (popup)"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
 key = "ctrl+h"
 type = "plugin_action"
 command = "vim-herdr-navigation.left"

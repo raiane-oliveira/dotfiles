@@ -12,5 +12,5 @@ if [[ ! "$trimmed" =~ ^/review([[:space:]]|$) ]]; then
   exit 0
 fi
 
-output=$("$HOME/.claude/scripts/nvim-review" "${cwd:-$PWD}" 2>&1)
+output=$("$HOME/.claude/scripts/nvim-review.sh" "${cwd:-$PWD}" 2>&1)
 jq -n --arg reason "$output" '{decision: "block", reason: $reason}'
