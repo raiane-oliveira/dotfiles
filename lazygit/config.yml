@@ -9,7 +9,7 @@ customCommands:
         options:
           - name: 'feature'
             description: 'a feature branch'
-            value: 'feat'
+            value: 'feature'
           - name: 'hotfix'
             description: 'a hotfix branch'
             value: 'hotfix'
