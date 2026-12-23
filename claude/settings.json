@@ -1,4 +1,10 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false,
+    "attribution": false
+  },
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
     "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
@@ -14,7 +20,6 @@
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:5560/api/otel",
     "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code"
   },
-  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
