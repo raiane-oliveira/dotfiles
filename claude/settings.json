@@ -69,6 +69,10 @@
     }
   },
   "otelHeadersHelper": "bash \"$HOME/.claude/scripts/langwatch-otel-headers\"",
+  "statusLine": {
+    "type": "command",
+    "command": "dir=$(jq -r '.workspace.current_dir // .cwd'); cd \"$dir\" 2>/dev/null; STARSHIP_SHELL= /usr/local/bin/starship prompt --terminal-width=\"${COLUMNS:-120}\" | sed -e '/^[[:space:]]*$/d' -e '/╰─/d' -e 's/╭╴//'"
+  },
   "theme": "auto",
   "editorMode": "vim",
   "autoCompactEnabled": true
