@@ -2,5 +2,7 @@
 set -euo pipefail
 
 # The ingest key stays out of the repository; it lives in the untracked local settings.
-jq -c '{Authorization: (.env.OTEL_EXPORTER_OTLP_HEADERS | sub("^Authorization="; "")), "X-Project-Id": (.env.X_PROJECT_ID | sub("^ProjectId="; ""))}' \
+jq -c '.env
+  | {Authorization: (.OTEL_EXPORTER_OTLP_HEADERS | sub("^Authorization="; ""))}
+  + if .X_PROJECT_ID then {"X-Project-Id": (.X_PROJECT_ID | sub("^ProjectId="; ""))} else {} end' \
   "$HOME/.claude/settings.local.json"
