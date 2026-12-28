@@ -23,3 +23,5 @@ Applies to code comments and to prose inside Markdown files.
   - Incorrect: An `execute()` method that only performs `tracer.trace(definition, () -> retry(waveId, input))`, with the entire workflow contained within `retry()`.
   - Correct: The workflow defined directly within `execute()`, with `tracer.trace(...)` wrapping only the specific segments being monitored.
 - Before extracting a method that has only one caller, consider keeping the code inline to maintain readability.
+
+@RTK.md

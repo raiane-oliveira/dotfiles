@@ -18,7 +18,8 @@
     "OTEL_LOG_RAW_API_BODIES": "1",
     "OTEL_LOG_ASSISTANT_RESPONSES": "1",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:5560/api/otel",
-    "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code"
+    "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8080"
   },
   "hooks": {
     "PreToolUse": [
@@ -29,6 +30,15 @@
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/no-bypass.sh\"",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
           }
         ]
       }
@@ -52,6 +62,14 @@
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
           }
         ]
       }
