@@ -22,6 +22,7 @@ local editconfigs = "~/.config/rofi/applets/bin/dotfiles-edit-menu.sh || pkill r
 local setwallpaper = "~/.config/rofi/applets/bin/wallpapers.sh || pkill rofi"
 local raianeflix = "~/.config/rofi/applets/bin/raianeflix.sh || pkill rofi"
 local askai = "~/.config/rofi/applets/bin/ask-ai.sh || pkill rofi"
+local ao3kindle = "~/.config/rofi/applets/bin/ao3kindle.sh || pkill rofi"
 
 -------------------
 --- KEYBINDINGS ---
@@ -62,6 +63,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(powermenu))
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(playerctl))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(pkgmanager))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(ao3kindle))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(miselang))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("[float] " .. editconfigs))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(setwallpaper))
