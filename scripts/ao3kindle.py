@@ -119,8 +119,12 @@ def close_download_window(work_id):
 def download(work_id, folder, timeout):
     # O AO3 bloqueia downloads feitos por programas, então quem baixa é o navegador.
     before = {path: path.stat().st_mtime_ns for path in folder.glob("*.html")}
+    # Sem XDG_SESSION_TYPE, como nos serviços do systemd, o Helium abriria em X11 com outra classe.
     subprocess.Popen(
-        [BROWSER, f"--app=https://archiveofourown.org/downloads/{work_id}/work.html"],
+        [
+            BROWSER, "--ozone-platform=wayland",
+            f"--app=https://archiveofourown.org/downloads/{work_id}/work.html",
+        ],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
     )
     print(f"Download aberto no Helium. Aguardando o arquivo em {folder}...")

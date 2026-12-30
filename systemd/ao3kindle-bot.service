@@ -1,0 +1,12 @@
+[Unit]
+Description=Bot do Telegram do ao3kindle
+ConditionPathExists=%h/.config/ao3kindle/telegram.json
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+ExecStart=%h/dotfiles/scripts/ao3kindle_bot.py
+Restart=on-failure
+RestartSec=10
+# Reiniciar o bot não pode fechar um Helium que ele tenha aberto.
+KillMode=process

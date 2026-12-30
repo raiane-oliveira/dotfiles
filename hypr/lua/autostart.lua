@@ -19,6 +19,11 @@ hl.on("hyprland.start", function()
 
 	hl.exec_cmd("hypridle")
 
+	-- Telegram bot that sends AO3 fanfics to the Kindle
+	hl.exec_cmd(
+		"systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE && systemctl --user restart ao3kindle-bot"
+	)
+
 	-- OSD server
 	hl.exec_cmd("swayosd-server")
 end)
